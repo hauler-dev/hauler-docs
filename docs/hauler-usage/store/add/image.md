@@ -137,9 +137,11 @@ The `--local` flag adds an image directly from the local Docker daemon instead o
 hauler store add image my-local-app:latest --local
 ```
 
-> **Note:** `--local` cannot be combined with cosign verification flags (`--key`, `--certificate-identity`, etc.) or `--platform`, since the image is read directly from the daemon.
+> **Note:** `--local` cannot be combined with cosign verification flags (`--key`, `--certificate-identity`, `--certificate-identity-regexp`), since the Docker daemon holds no signatures. `--platform` is ignored with a warning, since the daemon stores only the host platform image.
 
 > **Note:** With `--local`, the image is exported from the daemon (the same as `docker save`) to a temporary file under `--tempdir` (or `HAULER_TEMP_DIR`, otherwise the OS temp directory), so that location needs free space for the full image. The file is removed once the image is stored.
+
+> **Note:** Hauler finds the Docker daemon the same way the Docker CLI does - `DOCKER_HOST`, then `DOCKER_CONTEXT`, then the current context set with `docker context use`.
 
 ### Excluding Extras
 

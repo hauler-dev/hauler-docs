@@ -59,6 +59,9 @@ hauler store info --type file
 hauler store info --type directory
 hauler store info --type git
 
+# check the integrity of every artifact by hashing every blob (slow on large stores)
+hauler store info --check
+
 # show artifact digests in the table
 hauler store info --digests
 
@@ -93,15 +96,16 @@ hauler store info
 ```
 
 ```text
-+------------------------------------------+-------+--------------+----------+---------+
-| REFERENCE                                | TYPE  | PLATFORM     | # LAYERS | SIZE    |
-+------------------------------------------+-------+--------------+----------+---------+
-| index.docker.io/library/busybox:stable   | image | linux/amd64  | 1        | 2.2 MB  |
-| hauler/rancher:2.8.5                      | chart | -            | 1        | 28 kB   |
-| hauler/rke2-install.sh                    | file  | -            | 1        | 35 kB   |
-+------------------------------------------+-------+--------------+----------+---------+
-|                                          |       |              |  TOTAL   | 2.3 MB  |
-+------------------------------------------+-------+--------------+----------+---------+
+┌────────────────────────────────────────────────┬───────┬─────────────┬───────────┬─────────┐
+│ REFERENCE                                      │ TYPE  │ PLATFORM    │ #  LAYERS │ SIZE    │
+├────────────────────────────────────────────────┼───────┼─────────────┼───────────┼─────────┤
+│ docker.io/library/busybox:stable               │ image │ linux/amd64 │ 1         │ 2.2 MB  │
+│ hauler/rancher:2.10.1                          │ chart │ -           │ 1         │ 15.1 kB │
+│ hauler/rke2-install.sh:latest                  │ file  │ -           │ 1         │ 27.7 kB │
+├────────────────────────────────────────────────┼───────┼─────────────┼───────────┼─────────┤
+│ store-path: /home/user/store                   │       │             │     Total │  2.2 MB │
+│ store-id: 3f1c2a9e-5b7d-4e8a-9c61-2d4b8e0f7a13 │       │             │           │         │
+└────────────────────────────────────────────────┴───────┴─────────────┴───────────┴─────────┘
 ```
 
 ### Example JSON Output
@@ -111,14 +115,34 @@ hauler store info --output json
 ```
 
 ```json
-[
-  {
-    "Reference": "index.docker.io/library/busybox:stable",
-    "Type": "image",
-    "Platform": "linux/amd64",
-    "Digest": "sha256:...",
-    "Layers": 1,
-    "Size": 2219949
-  }
-]
+{
+  "store-path": "/home/user/store",
+  "store-id": "3f1c2a9e-5b7d-4e8a-9c61-2d4b8e0f7a13",
+  "artifacts": [
+    {
+      "reference": "docker.io/library/busybox:stable",
+      "type": "image",
+      "platform": "linux/amd64",
+      "digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f",
+      "layers": 1,
+      "size": 2206402
+    },
+    {
+      "reference": "hauler/rancher:2.10.1",
+      "type": "chart",
+      "platform": "-",
+      "digest": "sha256:fd217be11b910a865e1aa79ce8b4a2fed503f001ba7b5808a1374bef37e33dd6",
+      "layers": 1,
+      "size": 15085
+    },
+    {
+      "reference": "hauler/rke2-install.sh:latest",
+      "type": "file",
+      "platform": "-",
+      "digest": "sha256:d1fe413e92049839b75a8affa7dd0376c0d33abe67e69499db92fbb71b1f7853",
+      "layers": 1,
+      "size": 27698
+    }
+  ]
+}
 ```

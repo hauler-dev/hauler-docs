@@ -140,6 +140,10 @@ metadata:
     # global TLS options for all charts in the manifest (avoid setting both... insecure-skip-tls-verify wins if both are set)
     hauler.dev/ca-file: <path-to-ca-bundle>
     hauler.dev/insecure-skip-tls-verify: "true"
+    # platform, registry, and exclude-extras apply to images found with add-images
+    hauler.dev/platform: <platform>
+    hauler.dev/registry: <registry>
+    hauler.dev/exclude-extras: "true"
 spec:
   charts:
     # fetch helm chart
@@ -151,7 +155,24 @@ spec:
       # TLS options for fetching this chart (avoid setting both... insecureSkipTLSVerify wins if both are set)
       caFile: <path-to-ca-bundle>
       insecureSkipTLSVerify: false
+      # client certificate for mutual TLS
+      certFile: <path-to-cert>
+      keyFile: <path-to-key>
+      # allow plain http for oci:// chart repositories
+      plainHTTP: false
+      # credentials for http(s) chart repositories, read from environment variables (use hauler login for oci://)
+      usernameEnv: <username-env-var>
+      passwordEnv: <password-env-var>
+      # pass the credentials to every domain, including chart URLs on other hosts
+      passCredentialsAll: false
+      # verify the chart's provenance file with a GPG keyring
+      verify: false
+      keyring: <path-to-keyring>
+      # skip signatures, attestations, sboms, and referrers for images found with add-images
+      exclude-extras: false
 ```
+
+> **Note:** `usernameEnv` and `passwordEnv` must both be set, and both environment variables must be set and not empty when the manifest is synced.
 
 ### Example Manifest for Charts
 

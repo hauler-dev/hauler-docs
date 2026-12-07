@@ -12,6 +12,8 @@ sidebar_label: Git
 
 Use it on the airgapped side to hand out the repositories you collected with [`hauler store add git`](../add/git.md) to anything that can `git clone` over HTTP(S) - developer workstations, CI runners, or GitOps controllers. On startup, Hauler extracts every git repository in the store into `--directory` (one subdirectory each) and serves each one under its own path, `http://<host>:<port>/<name>`. Opening the root path lists the available repositories. Enable TLS with `--tls-cert`/`--tls-key`, require credentials with `--basic-auth`, and tune `--timeout` for large repositories.
 
+> **Note:** Repositories are served over git's dumb HTTP protocol.
+
 > **Note:** The git server is read-only. Repositories can be cloned and fetched, but `git push` is rejected. To serve other content, use [`hauler store serve registry`](./registry.md) for images or [`hauler store serve fileserver`](./fileserver.md) for files, charts, and directories.
 
 **An example with available flags...**
@@ -83,7 +85,7 @@ available repositories:
 git clone http://localhost:8090/hauler-helm
 ```
 
-> **Note:** If the store contains no git repositories, the git server still starts with an empty list and logs a warning to add some with `hauler store add` or `hauler store sync`.
+> **Note:** If the store contains no git repositories, the git server still starts with an empty list and logs a warning to add some with `hauler store add` or `hauler store sync`. A store that has never had content added fails with `no store found`.
 
 > **Note:** The `hauler` container image includes a `/git` directory, alongside `/registry` and `/fileserver`, owned by the `hauler` user for use as the `--directory` backend.
 

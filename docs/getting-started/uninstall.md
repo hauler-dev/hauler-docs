@@ -28,7 +28,7 @@ brew uninstall hauler-dev
 ### Windows
 
 ```bash
-# coming soon
+$env:HAULER_UNINSTALL = "true"; irm https://get.hauler.dev/install.ps1 | iex
 ```
 
 ## Manual Uninstallation Steps

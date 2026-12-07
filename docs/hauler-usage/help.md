@@ -36,3 +36,22 @@ Flags:
 
 Use "hauler [command] --help" for more information about a command.
 ```
+
+### Environment Variables
+
+A flag set on the command line wins over its environment variable, except that `--ignore-errors=false` can't turn off `HAULER_IGNORE_ERRORS=true`.
+
+| Variable | Sets | Default |
+|:---:|:---:|:---:|
+| `HAULER_DIR` | the hauler directory | `$HOME/.hauler` |
+| `HAULER_STORE_DIR` | the content store directory | `store` |
+| `HAULER_TEMP_DIR` | the temporary directory | the OS temp directory |
+| `HAULER_WORK_DIR` | where `store sync --products` writes product manifests | the current directory |
+| `HAULER_IGNORE_ERRORS` | warn and continue instead of failing on errors | `false` |
+| `HAULER_RETRIES` | the number of attempts for each operation | `3` |
+| `HAULER_LOG_LEVEL` | the logging level | `info` |
+| `HAULER_AUDIT_LEVEL` | the audit logging level | `standard` |
+| `HAULER_CONCURRENCY` | artifacts fetched at once by `store sync` and `store add chart` | `5` |
+| `HAULER_BLOB_CONCURRENCY` | layers written to the store at once | `16` (`store sync` and `store add chart` use four times the concurrency, between 16 and 32) |
+| `CA_FILE` | the CA bundle for `store add image` and `store sync` | none |
+| `INSECURE_SKIP_TLS_VERIFY` | skip TLS verification for `store add image` and `store sync` | `false` |

@@ -14,7 +14,7 @@ The `--rewrite` flag on `hauler store add` commands allows you to change how an 
 
 ## How It Works
 
-When you use `--rewrite`, Hauler pulls the artifact from the original source but stores it with the rewritten reference. If you don't specify a particular component (registry or tag) in the rewrite, the original value is retained.
+When you use `--rewrite`, Hauler pulls the artifact from the original source but stores it with the rewritten reference. If you don't specify a particular component (registry or tag) in the rewrite, the original value is retained. When the source image is pinned by digest, the rewrite must include a tag.
 
 ## Usage
 
