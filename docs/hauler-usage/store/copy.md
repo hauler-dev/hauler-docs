@@ -61,7 +61,7 @@ Global Flags:
 
 ### Filtering with `--only`
 
-The `--only` flag restricts the copy to artifacts whose reference contains the given substring. For example, to push only images from a particular repository:
+The `--only` flag restricts a registry copy to artifacts whose reference contains the given substring. For `dir://` targets, use `--type`. For example, to push only images from a particular repository:
 
 ```bash
 hauler store copy registry://<registry-url> --only rancher
@@ -91,7 +91,7 @@ hauler store copy registry://<registry-url> --ca-file /path/to/ca.pem
 hauler store copy registry://<registry-url> --insecure
 ```
 
-> **Note:** Avoid setting `--ca-file` and `--insecure` together - if both are set, `--insecure` takes precedence and the CA file is not read. When neither is set, the system's default CA bundle is used.
+> **Note:** Avoid setting `--ca-file` and `--insecure` together - if both are set, `--insecure` takes precedence and the CA file is not read. When neither is set, the system's default CA bundle is used. `--ca-file` adds the CA file to the system's default CA bundle instead of replacing it, and a CA file that can't be read or holds no certificates fails the command.
 
 ### Authentication
 
@@ -102,4 +102,4 @@ hauler login <registry-url> --username <username> --password <password>
 hauler store copy registry://<registry-url>
 ```
 
-> **Note:** The `--username` and `--password` flags on `hauler store copy` are deprecated in favor of `hauler login`.
+> **Note:** The `--username` and `--password` flags on `hauler store copy` are deprecated and hidden - passing them fails the command, so use `hauler login` to authenticate.

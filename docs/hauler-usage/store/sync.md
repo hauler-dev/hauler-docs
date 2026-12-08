@@ -6,7 +6,7 @@ sidebar_label: Sync
 
 ### Overview
 
-`hauler store sync` syncs content to the content store. Content can be sourced from one or more Hauler manifests (`--filename`), plain-text image lists (`--image-txt`), or RGS product collections (`--products`). All sources may be combined in a single invocation and are processed into the same store.
+`hauler store sync` syncs content to the content store. Content can be sourced from one or more Hauler manifests (`--filename`), plain-text image lists (`--image-txt`), or RGS product collections (`--products`). All sources may be combined in a single invocation and are processed into the same store, unless a manifest document sets the `hauler.dev/store` annotation and `--store` is not passed.
 
 **An example with available flags...**
 
@@ -39,7 +39,7 @@ Flags:
   -p, --platform string                                 (Optional) Specify the platform of the image... i.e linux/amd64 (defaults to all). Not allowed with a digest-pinned multi-platform image
   -c, --product-registry string                         (Optional) Specify the product registry. Defaults to RGS Carbide Registry (rgcrprod.azurecr.us)
       --products strings                                (Optional) Specify the product name to fetch collections from the product registry i.e. rancher=v2.10.1,rke2=v1.31.5+rke2r1
-  -g, --registry string                                 (Optional) Specify the registry of the image for images that do not alredy define one
+  -g, --registry string                                 (Optional) Specify the registry of the image for images that do not already define one
       --trust-remote-manifests                          (Optional) Allow remote manifests to use local paths and credentials
       --use-tlog-verify                                 (Optional) Allow transparency log verification (defaults to false)
 
@@ -59,7 +59,7 @@ Global Flags:
 
 The most common way to sync content is from one or more Hauler manifests. Each manifest is a YAML document (or multi-document file) describing `Images`, `Charts`, `Files`, `Directories`, or `Git` content. See the [Image](./add/image.md), [Chart](./add/chart.md), [File](./add/file.md), [Directory](./add/directory.md), and [Git](./add/git.md) pages for the manifest schema of each content kind.
 
-> **Note:** Relative directory paths are resolved against the manifest's own directory. Remote manifests can't use local paths or credentials... see [Syncing from a Remote Manifest](#syncing-from-a-remote-manifest).
+> **Note:** Relative paths for `Directories`, `Git`, and chart `valuesFiles` are resolved against the manifest's own directory, while `Files` paths are resolved against the current directory. Remote manifests can't use local paths or credentials... see [Syncing from a Remote Manifest](#syncing-from-a-remote-manifest).
 
 ```bash
 # sync a single manifest
@@ -109,7 +109,7 @@ hauler store sync --image-txt images.txt --image-txt extra-images.txt
 hauler store sync --image-txt images.txt --platform linux/amd64
 ```
 
-> **Note:** Unlike the `Images` kind in a Hauler manifest, references listed in an `images.txt` file are pulled as-is. Per-image options such as cosign signature verification, registry relocation (`--registry`), and rewrites are **not** applied to entries sourced from an `images.txt` file. Use a Hauler manifest when you need those capabilities. The `--platform`, `--exclude-extras`, `--ca-file`, and `--insecure-skip-tls-verify` flags do apply.
+> **Note:** Entries in an `images.txt` file have no per-image fields, so rewrites are not available - use a Hauler manifest when you need them. The `--platform`, `--exclude-extras`, `--key`, keyless verification, `--ca-file`, and `--insecure-skip-tls-verify` flags apply to every entry, and `--registry` applies to entries that don't name a registry.
 
 ### Syncing Rancher Products
 
@@ -128,6 +128,8 @@ hauler store sync --products rke2=v1.31.5+rke2r1 --product-registry <registry-ur
 
 When `--product-registry` is not set, products are fetched from the RGS Carbide Registry (`rgcrprod.azurecr.us`).
 
+Each product manifest is also written to the current directory as `<product>-manifest.yaml`, or to `--work-dir` (`HAULER_WORK_DIR`) when set.
+
 > **Note:** The default registry used by `--products` and `--product-registry` will be changing in a future release; Hauler emits a warning when these flags are used.
 
 #### Previewing a Product Manifest with `--dry-run`
@@ -140,6 +142,18 @@ hauler store sync --products rke2=v1.31.5+rke2r1 --dry-run
 
 # save the resolved manifest to a file for inspection or editing
 hauler store sync --products rke2=v1.31.5+rke2r1 --dry-run > rke2-manifest.yaml
+```
+
+### Concurrency, Retries, and Progress
+
+Use `--concurrency` (`-j`) to set how many artifacts are fetched at once (default 5), and `--blob-concurrency` to cap how many layers are written to the store at once. When `--blob-concurrency` isn't set, it's four times `--concurrency`, between 16 and 32. A failed fetch is tried up to `--retries` times in total (default 3). These can also be set with `HAULER_CONCURRENCY`, `HAULER_BLOB_CONCURRENCY`, and `HAULER_RETRIES`.
+
+```bash
+# fetch 10 artifacts at once and try each one up to 5 times
+hauler store sync --filename hauler-manifest.yaml --concurrency 10 --retries 5
+
+# turn off the live progress display
+hauler store sync --filename hauler-manifest.yaml --no-progress
 ```
 
 ### Excluding Extras
@@ -164,4 +178,4 @@ CA_FILE=/path/to/ca.pem hauler store sync --filename hauler-manifest.yaml
 
 For `Images`, `Charts`, and `Files` manifests, TLS settings can also be set per-entry or manifest-wide via annotations - see the [Image](./add/image.md#configuring-tls-for-registry-connections), [Chart](./add/chart.md#configuring-tls-for-chart-repositories), and [File](./add/file.md#configuring-tls-for-remote-files) pages. Precedence is CLI flag (or environment variable) &gt; per-entry field &gt; manifest annotation, and an explicit `--insecure-skip-tls-verify=false` on the CLI always wins over a per-entry or annotation value that tries to turn it on.
 
-> **Note:** `ca-file` and `insecure-skip-tls-verify` are resolved separately for each entry, and if an entry ends up with both, `insecure-skip-tls-verify` takes precedence and the CA file is not read. Pass `--insecure-skip-tls-verify=false` to force certificate verification for every entry. When nothing is set, the system's default CA bundle is used.
+> **Note:** `ca-file` and `insecure-skip-tls-verify` are resolved separately for each entry, and if an entry ends up with both, `insecure-skip-tls-verify` takes precedence and the CA file is not read. Pass `--insecure-skip-tls-verify=false` to force certificate verification for every entry. When nothing is set, the system's default CA bundle is used. A CA file adds to the system's default CA bundle instead of replacing it (except for `https://` chart repositories, where Helm trusts only the CA file), and a CA file that can't be read or holds no certificates is an error.

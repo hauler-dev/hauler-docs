@@ -46,7 +46,7 @@ Global Flags:
 
 >Note: Available in Hauler v1.4.1+.
 
-If you intend to import the saved tarball directly to containerd, use the `containerd` flag to ensure the bundled artifacts are compatible, regardless of store contents. This will ensure the oci-layout file is not included, which may cause unexpected interpretation of artifact types by containerd. 
+If you intend to import the saved tarball directly to containerd, use the `--containerd` flag. Hauler filters `index.json` to image content for containerd's importer and keeps the full index as `hauler-index.json`, so `hauler store load` still restores charts, files, and other content from the same haul.
 
 ```
 hauler store save --containerd --platform linux/amd64

@@ -10,7 +10,7 @@ sidebar_label: Manifest
 
 `hauler store create manifest` reconstructs a [Hauler manifest](../../../guides-references/hauler-manifests.md) from an existing content store, producing the YAML needed to recreate that store's contents with [`hauler store sync`](../sync.md).
 
-Hauler walks the store's OCI index and the metadata recorded alongside each artifact, then groups what it finds into `Images`, `Charts`, `Files`, `Directories`, and `Git` documents. This is useful a store was built imperatively with [`hauler store add`](../add/image.md) and you want a declarative, version-controllable manifest after the fact, or when you've inherited a store and need to know how to rebuild it.
+Hauler walks the store's OCI index and the metadata recorded alongside each artifact, then groups what it finds into `Images`, `Charts`, `Files`, `Directories`, and `Git` documents. This is useful when a store was built imperatively with [`hauler store add`](../add/image.md) and you want a declarative, version-controllable manifest after the fact, or when you've inherited a store and need to know how to rebuild it.
 
 The manifest is written to stdout by default, or to a file with `--output`.
 
@@ -67,7 +67,7 @@ hauler store create manifest --store /path/to/my-store
 hauler store create manifest --output hauler-manifest.yaml
 
 # inspect a store received across the airgap, then recreate it elsewhere
-hauler store load haul.tar.zst
+hauler store load --filename haul.tar.zst
 hauler store create manifest --output recreated-manifest.yaml
 hauler store sync --filename recreated-manifest.yaml --store /path/to/new-store
 ```

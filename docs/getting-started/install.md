@@ -28,13 +28,16 @@ curl -sfL https://get.hauler.dev | bash
 curl -sfL https://get.hauler.dev | HAULER_DEBUG=true bash
 
 # install specific release
-curl -sfL https://get.hauler.dev | HAULER_VERSION=2.1.1 bash
+curl -sfL https://get.hauler.dev | HAULER_VERSION=2.1.2 bash
 
 # install at different directory
 curl -sfL https://get.hauler.dev | HAULER_INSTALL_DIR=/usr/bin bash
 
 # install with different hauler directory
 curl -sfL https://get.hauler.dev | HAULER_DIR=$HOME/.hauler bash
+
+# install from a local directory of release assets (i.e. disconnected and airgapped hosts)
+HAULER_LOCAL_INSTALL=/path/to/assets ./install.sh
 ```
 
 ### Homebrew
@@ -46,7 +49,7 @@ brew install hauler
 
 # install specific release
 brew tap hauler-dev/homebrew-tap
-brew install hauler@2.1.1
+brew install hauler@2.1.2
 
 # install latest release, release candidate, or dev build
 brew tap hauler-dev/homebrew-tap
@@ -58,6 +61,33 @@ brew install hauler-dev
 ```bash
 # install latest release
 irm https://get.hauler.dev/install.ps1 | iex
+
+# install from a local directory of release assets (i.e. disconnected and airgapped hosts)
+$env:HAULER_LOCAL_INSTALL = "C:\path\to\assets"; .\install.ps1
+```
+
+### OS Packages
+
+Releases include `deb`, `rpm`, `apk`, `ipk`, and Arch Linux packages for `amd64` and `arm64`, and `msix` packages for Windows. The Linux packages install `hauler` to `/usr/bin` with bash, zsh, and fish completions.
+
+```bash
+# set the hauler version (i.e. HAULER_VERSION=2.2.0)
+export vHauler=HAULER_VERSION
+
+# set the specific arch (i.e. ARCH=amd64)
+export arch=ARCH
+
+# debian/ubuntu
+sudo apt install ./hauler_${vHauler}_linux_${arch}.deb
+
+# rhel/rocky/fedora
+sudo dnf install ./hauler_${vHauler}_linux_${arch}.rpm
+
+# alpine
+sudo apk add --allow-untrusted ./hauler_${vHauler}_linux_${arch}.apk
+
+# arch linux
+sudo pacman -U ./hauler_${vHauler}_linux_${arch}.pkg.tar.zst
 ```
 
 ## Manual Installation Steps
@@ -65,7 +95,7 @@ irm https://get.hauler.dev/install.ps1 | iex
 ### Linux/Darwin
 
 ```bash
-# set the hauler version (i.e. HAULER_VERSION=2.1.1)
+# set the hauler version (i.e. HAULER_VERSION=2.1.2)
 export vHauler=HAULER_VERSION
 
 # set the specific platform (i.e. PLATFORM=linux)
@@ -76,13 +106,13 @@ export arch=ARCH
 
 curl -sOL https://github.com/hauler-dev/hauler/releases/download/v${vHauler}/hauler_${vHauler}_${platform}_${arch}.tar.gz
 tar -xf hauler_${vHauler}_${platform}_${arch}.tar.gz
-sudo mv hauler /usr/bin/hauler
+sudo mv hauler /usr/local/bin/hauler
 ```
 
 ### Windows
 
 ```bash
-# set the hauler version (i.e. HAULER_VERSION=2.1.1)
+# set the hauler version (i.e. HAULER_VERSION=2.1.2)
 $vHauler="HAULER_VERSION"
 
 # set the specific arch (i.e. ARCH=amd64)
