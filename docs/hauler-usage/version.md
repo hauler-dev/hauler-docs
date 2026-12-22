@@ -40,22 +40,22 @@ Global Flags:
 |__|  |__| /__/     \__\  \______/  |_______||_______|| _| `._____|
 hauler: Airgap Swiss Army Knife
 
-GitVersion:    2.1.2
-GitCommit:     f16c6e3
+GitVersion:    2.2.0
+GitCommit:     fa8ba05
 GitTreeState:  clean
-BuildDate:     2026-10-13T21:52:44Z
-GoVersion:     go1.27.2-X:boringcrypto
+BuildDate:     2026-12-22T20:32:17Z
+GoVersion:     go1.27.5-X:boringcrypto
 Compiler:      gc
 Platform:      darwin/arm64
 ```
 
 ```json
 {
-  "gitVersion": "2.1.2",
-  "gitCommit": "f16c6e3",
+  "gitVersion": "2.2.0",
+  "gitCommit": "fa8ba05",
   "gitTreeState": "clean",
-  "buildDate": "2026-10-13T21:52:44Z",
-  "goVersion": "go1.27.2-X:boringcrypto",
+  "buildDate": "2026-12-22T20:32:17Z",
+  "goVersion": "go1.27.5-X:boringcrypto",
   "compiler": "gc",
   "platform": "darwin/arm64"
 }
