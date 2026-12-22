@@ -28,7 +28,7 @@ curl -sfL https://get.hauler.dev | bash
 curl -sfL https://get.hauler.dev | HAULER_DEBUG=true bash
 
 # install specific release
-curl -sfL https://get.hauler.dev | HAULER_VERSION=2.1.2 bash
+curl -sfL https://get.hauler.dev | HAULER_VERSION=2.2.0 bash
 
 # install at different directory
 curl -sfL https://get.hauler.dev | HAULER_INSTALL_DIR=/usr/bin bash
@@ -49,7 +49,7 @@ brew install hauler
 
 # install specific release
 brew tap hauler-dev/homebrew-tap
-brew install hauler@2.1.2
+brew install hauler@2.2.0
 
 # install latest release, release candidate, or dev build
 brew tap hauler-dev/homebrew-tap
@@ -95,7 +95,7 @@ sudo pacman -U ./hauler_${vHauler}_linux_${arch}.pkg.tar.zst
 ### Linux/Darwin
 
 ```bash
-# set the hauler version (i.e. HAULER_VERSION=2.1.2)
+# set the hauler version (i.e. HAULER_VERSION=2.2.0)
 export vHauler=HAULER_VERSION
 
 # set the specific platform (i.e. PLATFORM=linux)
@@ -112,7 +112,7 @@ sudo mv hauler /usr/local/bin/hauler
 ### Windows
 
 ```bash
-# set the hauler version (i.e. HAULER_VERSION=2.1.2)
+# set the hauler version (i.e. HAULER_VERSION=2.2.0)
 $vHauler="HAULER_VERSION"
 
 # set the specific arch (i.e. ARCH=amd64)

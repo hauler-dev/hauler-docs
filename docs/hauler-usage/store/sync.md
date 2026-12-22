@@ -28,31 +28,31 @@ Flags:
       --certificate-oidc-issuer string                  (Optional) Cosign option to validate oidc issuer
       --certificate-oidc-issuer-regexp string           (Optional) Cosign option to validate oidc issuer with regex
   -j, --concurrency int                                 (Optional) Maximum number of artifacts to fetch and store concurrently (1 = serial; also via HAULER_CONCURRENCY, explicit flag wins) (default 5)
-      --dry-run                                         (Optional) Output product manifest content to stdout instead of processing it (requires --products)
-      --exclude-extras                                  (Optional) Exclude cosign signatures, attestations, SBOMs, and OCI referrers when pulling images
+      --dry-run[=true|false]                            (Optional) Output product manifest content to stdout instead of processing it (requires --products)
+      --exclude-extras[=true|false]                     (Optional) Exclude cosign signatures, attestations, SBOMs, and OCI referrers when pulling images
   -f, --filename strings                                Specify the name of manifest(s) to sync
-  -h, --help                                            help for sync
+  -h, --help[=true|false]                               help for sync
   -i, --image-txt strings                               Specify local or remote image.txt file(s) to sync images
-      --insecure-skip-tls-verify                        (Optional) Skip TLS certificate verification
+      --insecure-skip-tls-verify[=true|false]           (Optional) Skip TLS certificate verification
   -k, --key string                                      (Optional) Location of public key to use for signature verification
-      --no-progress                                     (Optional) Disable the live progress display
+      --no-progress[=true|false]                        (Optional) Disable the live progress display
   -p, --platform string                                 (Optional) Specify the platform of the image... i.e linux/amd64 (defaults to all). Not allowed with a digest-pinned multi-platform image
   -c, --product-registry string                         (Optional) Specify the product registry. Defaults to RGS Carbide Registry (rgcrprod.azurecr.us)
       --products strings                                (Optional) Specify the product name to fetch collections from the product registry i.e. rancher=v2.10.1,rke2=v1.31.5+rke2r1
   -g, --registry string                                 (Optional) Specify the registry of the image for images that do not already define one
-      --trust-remote-manifests                          (Optional) Allow remote manifests to use local paths and credentials
-      --use-tlog-verify                                 (Optional) Allow transparency log verification (defaults to false)
+      --trust-remote-manifests[=true|false]             (Optional) Allow remote manifests to use local paths and credentials
+      --use-tlog-verify[=true|false]                    (Optional) Allow transparency log verification (defaults to false)
 
 Global Flags:
-      --audit-level string     Set the audit logging level (none, standard, verbose) (defaults standard)
-      --blob-concurrency int   (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
-  -d, --haulerdir string       Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors          Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string       Set the logging level (i.e. info, debug, warn) (defaults info)
-  -r, --retries int            Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
-  -s, --store string           Set the directory to use for the content store
-  -t, --tempdir string         (Optional) Override the default temporary directory determined by the OS
-  -w, --work-dir string        (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+      --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors[=true|false]   Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
+  -s, --store string                 Set the directory to use for the content store
+  -t, --tempdir string               (Optional) Override the default temporary directory determined by the OS
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 ### Syncing from a Hauler Manifest

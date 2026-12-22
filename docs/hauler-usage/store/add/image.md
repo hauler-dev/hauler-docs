@@ -54,25 +54,25 @@ Flags:
       --certificate-identity-regexp string              (Optional) Cosign certificate-identity-regexp (either --certificate-identity or --certificate-identity-regexp required for keyless verification)
       --certificate-oidc-issuer string                  (Optional) Cosign option to validate oidc issuer
       --certificate-oidc-issuer-regexp string           (Optional) Cosign option to validate oidc issuer with regex
-      --exclude-extras                                  (Optional) Exclude cosign signatures, attestations, SBOMs, and OCI referrers when pulling the image
-  -h, --help                                            help for image
-      --insecure-skip-tls-verify                        (Optional) Skip TLS certificate verification
+      --exclude-extras[=true|false]                     (Optional) Exclude cosign signatures, attestations, SBOMs, and OCI referrers when pulling the image
+  -h, --help[=true|false]                               help for image
+      --insecure-skip-tls-verify[=true|false]           (Optional) Skip TLS certificate verification
   -k, --key string                                      (Optional) Location of public key to use for signature verification
-      --local                                           (Optional) Add image from the local Docker daemon instead of a remote registry
+      --local[=true|false]                              (Optional) Add image from the local Docker daemon instead of a remote registry
   -p, --platform string                                 (Optional) Specify the platform of the image... i.e. linux/amd64 (defaults to all). Not allowed with a digest-pinned multi-platform image
       --rewrite string                                  (Optional) Rewrite artifact path to specified string
-      --use-tlog-verify                                 (Optional) Enable transparency log verification for key-based signature verification (keyless/OIDC verification always uses the tlog)
+      --use-tlog-verify[=true|false]                    (Optional) Enable transparency log verification for key-based signature verification (keyless/OIDC verification always uses the tlog)
 
 Global Flags:
-      --audit-level string     Set the audit logging level (none, standard, verbose) (defaults standard)
-      --blob-concurrency int   (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
-  -d, --haulerdir string       Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors          Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string       Set the logging level (i.e. info, debug, warn) (defaults info)
-  -r, --retries int            Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
-  -s, --store string           Set the directory to use for the content store
-  -t, --tempdir string         (Optional) Override the default temporary directory determined by the OS
-  -w, --work-dir string        (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+      --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors[=true|false]   Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
+  -s, --store string                 Set the directory to use for the content store
+  -t, --tempdir string               (Optional) Override the default temporary directory determined by the OS
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 ### Hauler Command Line for Images

@@ -38,26 +38,26 @@ Examples:
   hauler store add git git@github.com:example/myrepo.git --ssh-key ~/.ssh/id_ed25519
 
 Flags:
-      --ca-file string             (Optional) Location of CA Bundle to enable certification verification for remote repositories
-      --cert-file string           (Optional) Location of the TLS Certificate to use for client authentication
-  -h, --help                       help for git
-      --insecure-skip-tls-verify   (Optional) Skip TLS certificate verification for remote repositories
-      --key-file string            (Optional) Location of the TLS Key to use for client authentication
-  -n, --name string                (Optional) Rewrite the name of the git repository
-      --password string            (Optional) Password or access token to use for authentication (https:// URLs)
-      --ssh-key string             (Optional) Location of the SSH private key to use for authentication (git@/ssh:// URLs, defaults to ssh-agent when unset)
-      --username string            (Optional) Username to use for authentication (https:// URLs)
+      --ca-file string                          (Optional) Location of CA Bundle to enable certification verification for remote repositories
+      --cert-file string                        (Optional) Location of the TLS Certificate to use for client authentication
+  -h, --help[=true|false]                       help for git
+      --insecure-skip-tls-verify[=true|false]   (Optional) Skip TLS certificate verification for remote repositories
+      --key-file string                         (Optional) Location of the TLS Key to use for client authentication
+  -n, --name string                             (Optional) Rewrite the name of the git repository
+      --password string                         (Optional) Password or access token to use for authentication (https:// URLs)
+      --ssh-key string                          (Optional) Location of the SSH private key to use for authentication (git@/ssh:// URLs, defaults to ssh-agent when unset)
+      --username string                         (Optional) Username to use for authentication (https:// URLs)
 
 Global Flags:
-      --audit-level string     Set the audit logging level (none, standard, verbose) (defaults standard)
-      --blob-concurrency int   (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
-  -d, --haulerdir string       Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors          Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string       Set the logging level (i.e. info, debug, warn) (defaults info)
-  -r, --retries int            Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
-  -s, --store string           Set the directory to use for the content store
-  -t, --tempdir string         (Optional) Override the default temporary directory determined by the OS
-  -w, --work-dir string        (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+      --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors[=true|false]   Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
+  -s, --store string                 Set the directory to use for the content store
+  -t, --tempdir string               (Optional) Override the default temporary directory determined by the OS
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 ### Example Commands for Git

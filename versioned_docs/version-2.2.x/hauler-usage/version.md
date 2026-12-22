@@ -1,0 +1,62 @@
+---
+title: Hauler Version
+description: Hauler Version Usage Documentation
+sidebar_label: Hauler Version
+---
+
+### Overview
+
+`hauler version` prints the current version of `hauler`.
+
+### Command Overview
+
+```yaml
+Usage:
+  hauler version [flags]
+
+Aliases:
+  version, v
+
+Flags:
+  -h, --help[=true|false]   help for version
+      --json[=true|false]   Set the output format to JSON
+
+Global Flags:
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors[=true|false]   Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+```
+
+### Example Outputs
+
+```bash
+ __    __       ___       __    __   __       _______ .______
+|  |  |  |     /   \     |  |  |  | |  |     |   ____||   _  \
+|  |__|  |    /  ^  \    |  |  |  | |  |     |  |__   |  |_)  |
+|   __   |   /  /_\  \   |  |  |  | |  |     |   __|  |      /
+|  |  |  |  /  _____  \  |  `--'  | |  `----.|  |____ |  |\  \----.
+|__|  |__| /__/     \__\  \______/  |_______||_______|| _| `._____|
+hauler: Airgap Swiss Army Knife
+
+GitVersion:    2.1.2
+GitCommit:     f16c6e3
+GitTreeState:  clean
+BuildDate:     2026-10-13T21:52:44Z
+GoVersion:     go1.27.2-X:boringcrypto
+Compiler:      gc
+Platform:      darwin/arm64
+```
+
+```json
+{
+  "gitVersion": "2.1.2",
+  "gitCommit": "f16c6e3",
+  "gitTreeState": "clean",
+  "buildDate": "2026-10-13T21:52:44Z",
+  "goVersion": "go1.27.2-X:boringcrypto",
+  "compiler": "gc",
+  "platform": "darwin/arm64"
+}
+```
