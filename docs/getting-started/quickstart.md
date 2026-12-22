@@ -29,7 +29,7 @@ hauler store add image neuvector/scanner:latest
 hauler store add image registry.ranchercarbide.dev/longhornio/longhorn-ui:v1.7.1 --platform linux/amd64 --key carbide-key.pub
 
 # add a helm chart with a specific version
-hauler store add chart rancher --repo https://releases.rancher.com/server-charts/stable --version 2.20.1
+hauler store add chart rancher --repo https://releases.rancher.com/server-charts/stable --version 2.10.1
 
 # add a file and assign it a new name
 hauler store add file https://get.rke2.io --name install.sh

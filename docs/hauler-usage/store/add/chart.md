@@ -47,38 +47,38 @@ Examples:
   hauler store add chart hauler-helm --repo oci://ghcr.io/hauler-dev --rewrite custom-path/hauler-chart:latest
 
 Flags:
-      --add-dependencies           (Optional) Fetch dependent helm charts
-      --add-images                 (Optional) Fetch images referenced in helm charts
-      --ca-file string             (Optional) Location of CA Bundle to enable certification verification
-      --cert-file string           (Optional) Location of the TLS Certificate to use for client authentication
-  -j, --concurrency int            (Optional) Maximum number of charts and their discovered images to fetch and store concurrently (1 = serial; also via HAULER_CONCURRENCY, explicit flag wins) (default 5)
-      --exclude-extras             (Optional) Exclude cosign signatures, attestations, SBOMs, and OCI referrers when pulling images discovered via --add-images
-  -h, --help                       help for chart
-      --insecure-skip-tls-verify   (Optional) Skip TLS certificate verification
-      --key-file string            (Optional) Location of the TLS Key to use for client authentication
-      --keyring string             (Optional) Location of public keyring used by --verify (default: $HOME/.gnupg/pubring.gpg)
-      --kube-version string        (Optional) Override the kubernetes version for helm template rendering (default "v1.34.1")
-      --no-progress                (Optional) Disable the live progress display
-      --password string            (Optional) Password to use for authentication
-  -p, --platform string            (Optional) Specify the platform of the image, e.g. linux/amd64. Not allowed with a digest-pinned multi-platform image
-  -g, --registry string            (Optional) Specify the registry of the image for images that do not alredy define one
-      --repo string                Location of the chart (https:// | http:// | oci://)
-      --rewrite string             (Optional) Rewrite artifact path to specified string
-      --username string            (Optional) Username to use for authentication
-      --values stringArray         (Optional) Specify helm chart values when fetching images
-      --verify                     (Optional) Verify the chart before fetching it
-      --version string             (Optional) Specify the version of the chart (v1.0.0 | 2.0.0 | ^2.0.0)
+      --add-dependencies                        (Optional) Fetch dependent helm charts
+      --add-images                              (Optional) Fetch images referenced in helm charts
+      --ca-file string                          (Optional) Location of CA Bundle to enable certification verification
+      --cert-file string                        (Optional) Location of the TLS Certificate to use for client authentication
+  -j, --concurrency int                         (Optional) Maximum number of charts and their discovered images to fetch and store concurrently (1 = serial; also via HAULER_CONCURRENCY, explicit flag wins) (default 5)
+      --exclude-extras                          (Optional) Exclude cosign signatures, attestations, SBOMs, and OCI referrers when pulling images discovered via --add-images
+  -h, --help                                    help for chart
+      --insecure-skip-tls-verify                (Optional) Skip TLS certificate verification
+      --key-file string                         (Optional) Location of the TLS Key to use for client authentication
+      --keyring string                          (Optional) Location of public keyring used by --verify (default: $HOME/.gnupg/pubring.gpg)
+      --kube-version string                     (Optional) Override the kubernetes version for helm template rendering (default "v1.34.1")
+      --no-progress                             (Optional) Disable the live progress display
+      --password string                         (Optional) Password to use for authentication
+  -p, --platform string                         (Optional) Specify the platform of the image, e.g. linux/amd64. Not allowed with a digest-pinned multi-platform image
+  -g, --registry string                         (Optional) Specify the registry of the image for images that do not already define one
+      --repo string                             Location of the chart (https:// | http:// | oci://)
+      --rewrite string                          (Optional) Rewrite artifact path to specified string
+      --username string                         (Optional) Username to use for authentication
+      --values stringArray                      (Optional) Specify helm chart values when fetching images
+      --verify                                  (Optional) Verify the chart before fetching it
+      --version string                          (Optional) Specify the version of the chart (v1.0.0 | 2.0.0 | ^2.0.0)
 
 Global Flags:
-      --audit-level string     Set the audit logging level (none, standard, verbose) (defaults standard)
-      --blob-concurrency int   (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
-  -d, --haulerdir string       Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors          Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string       Set the logging level (i.e. info, debug, warn) (defaults info)
-  -r, --retries int            Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
-  -s, --store string           Set the directory to use for the content store
-  -t, --tempdir string         (Optional) Override the default temporary directory determined by the OS
-  -w, --work-dir string        (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+      --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
+  -s, --store string                 Set the directory to use for the content store
+  -t, --tempdir string               (Optional) Override the default temporary directory determined by the OS
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 ### Example Commands for Charts
@@ -125,7 +125,7 @@ hauler store add chart internal-chart --repo https://charts.internal.example.com
 
 Use `--ca-file` to trust a private or internal CA when fetching from an HTTP(S) or OCI chart repository that presents a certificate not signed by a public CA, or `--insecure-skip-tls-verify` to skip certificate verification entirely. Unlike `hauler store add image`, this command does **not** fall back to the `CA_FILE` / `INSECURE_SKIP_TLS_VERIFY` environment variables when run standalone - use the flags directly, or use [`hauler store sync`](../sync.md), which does support the environment variables for chart entries.
 
-> **Note:** Avoid setting `--ca-file` and `--insecure-skip-tls-verify` together - if both are set, `--insecure-skip-tls-verify` takes precedence and the CA file is not read. When neither is set, the system's default CA bundle is used.
+> **Note:** Avoid setting `--ca-file` and `--insecure-skip-tls-verify` together - if both are set, `--insecure-skip-tls-verify` takes precedence and the CA file is not read. When neither is set, the system's default CA bundle is used. For `oci://` chart repositories, `--ca-file` adds the CA file to the system's default CA bundle instead of replacing it. For `https://` chart repositories, Helm trusts only the CA file. A CA file that can't be read or holds no certificates fails the command.
 
 ### Hauler Manifest for Charts
 
@@ -140,6 +140,10 @@ metadata:
     # global TLS options for all charts in the manifest (avoid setting both... insecure-skip-tls-verify wins if both are set)
     hauler.dev/ca-file: <path-to-ca-bundle>
     hauler.dev/insecure-skip-tls-verify: "true"
+    # platform, registry, and exclude-extras apply to images found with add-images
+    hauler.dev/platform: <platform>
+    hauler.dev/registry: <registry>
+    hauler.dev/exclude-extras: "true"
 spec:
   charts:
     # fetch helm chart
@@ -151,7 +155,24 @@ spec:
       # TLS options for fetching this chart (avoid setting both... insecureSkipTLSVerify wins if both are set)
       caFile: <path-to-ca-bundle>
       insecureSkipTLSVerify: false
+      # client certificate for mutual TLS
+      certFile: <path-to-cert>
+      keyFile: <path-to-key>
+      # allow plain http for oci:// chart repositories
+      plainHTTP: false
+      # credentials for http(s) chart repositories, read from environment variables (use hauler login for oci://)
+      usernameEnv: <username-env-var>
+      passwordEnv: <password-env-var>
+      # pass the credentials to every domain, including chart URLs on other hosts
+      passCredentialsAll: false
+      # verify the chart's provenance file with a GPG keyring
+      verify: false
+      keyring: <path-to-keyring>
+      # skip signatures, attestations, sboms, and referrers for images found with add-images
+      exclude-extras: false
 ```
+
+> **Note:** `usernameEnv` and `passwordEnv` must both be set, and both environment variables must be set and not empty when the manifest is synced.
 
 ### Example Manifest for Charts
 

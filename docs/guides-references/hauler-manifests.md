@@ -63,8 +63,8 @@ kind: Charts
 metadata:
   name: hauler-content-charts-example
   annotations:
-    # example: key set globally, but not observed if set per chart
-    hauler.dev/key: <cosign-public-key>
+    # example: platform and registry apply to images found with add-images
+    hauler.dev/platform: <platform>
     hauler.dev/registry: <registry>
 spec:
   charts:
@@ -161,4 +161,27 @@ spec:
     - path: https://github.com/example/private-repo.git
       usernameEnv: GIT_USERNAME
       passwordEnv: GIT_TOKEN
+```
+
+## Store and Retries Annotations
+
+Two annotations apply to a whole manifest document:
+
+| Annotation | Effect |
+|:---:|:---:|
+| `hauler.dev/store` | syncs the document into a different store, unless `--store` is passed |
+| `hauler.dev/retries` | sets the number of retries for the document, unless `--retries` is passed |
+
+## Validating Manifests
+
+Manifests are decoded leniently, so a misspelled key is silently ignored. Point your editor at the published schema by adding this line to the top of the file:
+
+```yaml
+# yaml-language-server: $schema=https://hauler.dev/schemas/v1/hauler-manifest.json
+```
+
+Or validate in CI:
+
+```bash
+check-jsonschema --schemafile https://hauler.dev/schemas/v1/hauler-manifest.json hauler-manifest.yaml
 ```

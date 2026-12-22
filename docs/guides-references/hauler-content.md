@@ -51,7 +51,7 @@ There are two ways to add content to the store:
 - **Imperatively**, one artifact at a time, with the `hauler store add` commands. This is ideal for exploring or testing - confirming a reference resolves or grabbing a single dependency.
 - **Declaratively**, by describing the full set of content in a [Hauler manifest](hauler-manifests.md) and applying it with [`hauler store sync`](../hauler-usage/store/sync.md). This keeps your content reproducible and version-controlled, and is the recommended approach once you know what you need.
 
-Per-artifact fields override manifest-level annotations, which override CLI flags - so a manifest can set sensible defaults globally while still allowing per-artifact overrides.
+CLI flags override per-artifact fields, which override manifest-level annotations, so a manifest can set defaults globally, each artifact can override them, and the command line overrides both. Boolean fields such as `exclude-extras` are the exception - a manifest can only turn them on, so a per-artifact `false` doesn't undo an annotation set to `true`.
 
 ## Signature Verification
 

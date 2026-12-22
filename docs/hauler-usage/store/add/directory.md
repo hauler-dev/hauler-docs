@@ -34,19 +34,19 @@ Examples:
   hauler store add directory ./mydir --name mydir-v2
 
 Flags:
-  -h, --help          help for directory
-  -n, --name string   (Optional) Rewrite the name of the directory
+  -h, --help                help for directory
+  -n, --name string         (Optional) Rewrite the name of the directory
 
 Global Flags:
-      --audit-level string     Set the audit logging level (none, standard, verbose) (defaults standard)
-      --blob-concurrency int   (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
-  -d, --haulerdir string       Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors          Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string       Set the logging level (i.e. info, debug, warn) (defaults info)
-  -r, --retries int            Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
-  -s, --store string           Set the directory to use for the content store
-  -t, --tempdir string         (Optional) Override the default temporary directory determined by the OS
-  -w, --work-dir string        (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+      --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
+  -s, --store string                 Set the directory to use for the content store
+  -t, --tempdir string               (Optional) Override the default temporary directory determined by the OS
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 ### Example Commands for Directories
@@ -80,6 +80,8 @@ out/configs/sub/b.yaml
 ```
 
 > **Note:** Extracting a directory **replaces** any existing directory of the same name in the output directory, so files that are not part of the stored directory are removed. The archive is verified and fully extracted before the existing directory is swapped out, so a failed extract never leaves a partial directory behind.
+
+> **Note:** Symlinks in the directory are stored as symlinks. On extract, a symlink is restored only when its target is a relative path that stays inside the extracted directory, even when resolved through other symlinks. Absolute targets, targets outside the directory, and symlinks nested under another symlink are skipped with a warning. A symlink whose target file is missing is still restored, and only a symlink whose target directory doesn't exist is skipped with a warning.
 
 ### Directory vs. File
 

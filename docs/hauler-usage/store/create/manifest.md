@@ -10,7 +10,7 @@ sidebar_label: Manifest
 
 `hauler store create manifest` reconstructs a [Hauler manifest](../../../guides-references/hauler-manifests.md) from an existing content store, producing the YAML needed to recreate that store's contents with [`hauler store sync`](../sync.md).
 
-Hauler walks the store's OCI index and the metadata recorded alongside each artifact, then groups what it finds into `Images`, `Charts`, `Files`, `Directories`, and `Git` documents. This is useful a store was built imperatively with [`hauler store add`](../add/image.md) and you want a declarative, version-controllable manifest after the fact, or when you've inherited a store and need to know how to rebuild it.
+Hauler walks the store's OCI index and the metadata recorded alongside each artifact, then groups what it finds into `Images`, `Charts`, `Files`, `Directories`, and `Git` documents. This is useful when a store was built imperatively with [`hauler store add`](../add/image.md) and you want a declarative, version-controllable manifest after the fact, or when you've inherited a store and need to know how to rebuild it.
 
 The manifest is written to stdout by default, or to a file with `--output`.
 
@@ -30,28 +30,28 @@ Usage:
 
 Examples:
   # print a manifest for the default store to stdout
-  hauler store create manifest
+	hauler store create manifest
 
 	# print a manifest for a specific store to stdout
-  hauler store create manifest --store /path/to/my-store
+	hauler store create manifest --store /path/to/my-store
 
 	# write a manifest for a specific store to a file
-  hauler store create manifest --store /path/to/store --output my-manifest.yaml
+	hauler store create manifest --store /path/to/store --output my-manifest.yaml
 
 Flags:
-  -h, --help            help for manifest
-  -o, --output string   (Optional) Path to write the generated manifest to (defaults to stdout)
+  -h, --help                help for manifest
+  -o, --output string       (Optional) Path to write the generated manifest to (defaults to stdout)
 
 Global Flags:
-      --audit-level string     Set the audit logging level (none, standard, verbose) (defaults standard)
-      --blob-concurrency int   (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
-  -d, --haulerdir string       Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors          Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string       Set the logging level (i.e. info, debug, warn) (defaults info)
-  -r, --retries int            Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
-  -s, --store string           Set the directory to use for the content store
-  -t, --tempdir string         (Optional) Override the default temporary directory determined by the OS
-  -w, --work-dir string        (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+      --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
+  -s, --store string                 Set the directory to use for the content store
+  -t, --tempdir string               (Optional) Override the default temporary directory determined by the OS
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 ### Example Commands for Create Manifest
@@ -67,7 +67,7 @@ hauler store create manifest --store /path/to/my-store
 hauler store create manifest --output hauler-manifest.yaml
 
 # inspect a store received across the airgap, then recreate it elsewhere
-hauler store load haul.tar.zst
+hauler store load --filename haul.tar.zst
 hauler store create manifest --output recreated-manifest.yaml
 hauler store sync --filename recreated-manifest.yaml --store /path/to/new-store
 ```

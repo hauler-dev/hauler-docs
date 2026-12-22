@@ -81,8 +81,8 @@ hauler store sync --products rke2=v1.31.5+rke2r1 --product-registry registry.exa
 `Hauler` will:
 
 1. Resolve the reference to `registry.example.com/hauler/rke2-manifest.yaml:v1.31.5-rke2r1`.
-2. Pull the manifest artifact and extract the `rke2-manifest.yaml` layer.
-3. Process the manifest's `Images`, `Charts`, and/or `Files` content into the local store, the same as if it had been passed via `--filename`.
+2. Pull the manifest artifact into the store as `hauler/rke2-manifest.yaml:v1.31.5-rke2r1` and write `rke2-manifest.yaml` to the current directory (or `--work-dir` when set).
+3. Process the manifest's `Images`, `Charts`, and/or `Files` content into the local store, the same way as a remote `--filename` URL. Local paths, credentials, and `Directories` are refused unless `--trust-remote-manifests` is passed.
 
 Multiple products from the same registry can be combined in a single invocation:
 

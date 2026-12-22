@@ -21,14 +21,14 @@ Available Commands:
   zsh         Generates auto-completion scripts for zsh
 
 Flags:
-  -h, --help   help for completion
+  -h, --help                help for completion
 
 Global Flags:
-      --audit-level string   Set the audit logging level (none, standard, verbose) (defaults standard)
-  -d, --haulerdir string     Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors        Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string     Set the logging level (i.e. info, debug, warn) (defaults info)
-  -w, --work-dir string      (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 
 Use "hauler completion [command] --help" for more information about a command.
 ```
@@ -53,14 +53,14 @@ To load completion run
 	command -v hauler >/dev/null && . <(hauler completion bash)
 
 Flags:
-  -h, --help   help for bash
+  -h, --help                help for bash
 
 Global Flags:
-      --audit-level string   Set the audit logging level (none, standard, verbose) (defaults standard)
-  -d, --haulerdir string     Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors        Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string     Set the logging level (i.e. info, debug, warn) (defaults info)
-  -w, --work-dir string      (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 #### `hauler completion fish`:
@@ -79,14 +79,14 @@ To configure your fish shell to load completions for each session write this scr
 	See http://fishshell.com/docs/current/index.html#completion-own for more details
 
 Flags:
-  -h, --help   help for fish
+  -h, --help                help for fish
 
 Global Flags:
-      --audit-level string   Set the audit logging level (none, standard, verbose) (defaults standard)
-  -d, --haulerdir string     Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors        Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string     Set the logging level (i.e. info, debug, warn) (defaults info)
-  -w, --work-dir string      (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 #### `hauler completion zsh`:
@@ -117,14 +117,14 @@ To load completion run
 	mv _hauler ~/.zprezto/modules/completion/external/src/  # zprezto
 
 Flags:
-  -h, --help   help for zsh
+  -h, --help                help for zsh
 
 Global Flags:
-      --audit-level string   Set the audit logging level (none, standard, verbose) (defaults standard)
-  -d, --haulerdir string     Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors        Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string     Set the logging level (i.e. info, debug, warn) (defaults info)
-  -w, --work-dir string      (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 #### `hauler completion powershell`:
@@ -153,12 +153,12 @@ To load completion run
 	hauler completion powershell >> hauler-completions.ps1
 
 Flags:
-  -h, --help   help for powershell
+  -h, --help                help for powershell
 
 Global Flags:
-      --audit-level string   Set the audit logging level (none, standard, verbose) (defaults standard)
-  -d, --haulerdir string     Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors        Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string     Set the logging level (i.e. info, debug, warn) (defaults info)
-  -w, --work-dir string      (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```

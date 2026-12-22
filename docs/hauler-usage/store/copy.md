@@ -40,28 +40,28 @@ Examples:
   directory:// | dir://          - Extracts the store to a directory
 
 Flags:
-      --ca-file string   (Optional) Location of CA Bundle to enable certification verification
-  -h, --help             help for copy
-      --insecure         (Optional) Allow insecure connections
-  -o, --only string      (Optional) Custom string array to only copy specific 'image' items
-      --plain-http       (Optional) Allow plain HTTP connections
-      --type string      (EXPERIMENTAL) (Optional) Filter on content type (image | chart | file | directory | git | sigs | atts | sbom | referrer) (default "all")
+      --ca-file string            (Optional) Location of CA Bundle to enable certification verification
+  -h, --help                      help for copy
+      --insecure                  (Optional) Allow insecure connections
+  -o, --only string               (Optional) Custom string array to only copy specific 'image' items
+      --plain-http                (Optional) Allow plain HTTP connections
+      --type string               (EXPERIMENTAL) (Optional) Filter on content type (image | chart | file | directory | git | sigs | atts | sbom | referrer) (default "all")
 
 Global Flags:
-      --audit-level string     Set the audit logging level (none, standard, verbose) (defaults standard)
-      --blob-concurrency int   (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
-  -d, --haulerdir string       Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors          Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string       Set the logging level (i.e. info, debug, warn) (defaults info)
-  -r, --retries int            Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
-  -s, --store string           Set the directory to use for the content store
-  -t, --tempdir string         (Optional) Override the default temporary directory determined by the OS
-  -w, --work-dir string        (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+      --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
+  -s, --store string                 Set the directory to use for the content store
+  -t, --tempdir string               (Optional) Override the default temporary directory determined by the OS
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 ### Filtering with `--only`
 
-The `--only` flag restricts the copy to artifacts whose reference contains the given substring. For example, to push only images from a particular repository:
+The `--only` flag restricts a registry copy to artifacts whose reference contains the given substring. For `dir://` targets, use `--type`. For example, to push only images from a particular repository:
 
 ```bash
 hauler store copy registry://<registry-url> --only rancher
@@ -91,7 +91,7 @@ hauler store copy registry://<registry-url> --ca-file /path/to/ca.pem
 hauler store copy registry://<registry-url> --insecure
 ```
 
-> **Note:** Avoid setting `--ca-file` and `--insecure` together - if both are set, `--insecure` takes precedence and the CA file is not read. When neither is set, the system's default CA bundle is used.
+> **Note:** Avoid setting `--ca-file` and `--insecure` together - if both are set, `--insecure` takes precedence and the CA file is not read. When neither is set, the system's default CA bundle is used. `--ca-file` adds the CA file to the system's default CA bundle instead of replacing it, and a CA file that can't be read or holds no certificates fails the command.
 
 ### Authentication
 
@@ -102,4 +102,4 @@ hauler login <registry-url> --username <username> --password <password>
 hauler store copy registry://<registry-url>
 ```
 
-> **Note:** The `--username` and `--password` flags on `hauler store copy` are deprecated in favor of `hauler login`.
+> **Note:** The `--username` and `--password` flags on `hauler store copy` are deprecated and hidden - passing them fails the command, so use `hauler login` to authenticate.

@@ -12,7 +12,7 @@ This is how you put collected images to work inside the airgap without depending
 
 > **Tip:** If you only need to seed an existing registry rather than serve one via Hauler, use [`hauler store copy registry://...`](../copy.md) instead. This is the recommended practice for long-running registry needs.
 
-> **Note:** If the store contains no artifacts, the registry still starts with an empty catalog and logs a warning to add some with `hauler store add` or `hauler store sync`.
+> **Note:** If the store contains no artifacts, the registry still starts with an empty catalog and logs a warning to add some with `hauler store add` or `hauler store sync`. A store that has never had content added fails with `no store found`.
 
 **An example with available flags...**
 
@@ -38,15 +38,15 @@ Flags:
       --tls-key string            (Optional) Location of the TLS Key to use for server authentication
 
 Global Flags:
-      --audit-level string     Set the audit logging level (none, standard, verbose) (defaults standard)
-      --blob-concurrency int   (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
-  -d, --haulerdir string       Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors          Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string       Set the logging level (i.e. info, debug, warn) (defaults info)
-  -r, --retries int            Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
-  -s, --store string           Set the directory to use for the content store
-  -t, --tempdir string         (Optional) Override the default temporary directory determined by the OS
-  -w, --work-dir string        (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+      --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
+  -s, --store string                 Set the directory to use for the content store
+  -t, --tempdir string               (Optional) Override the default temporary directory determined by the OS
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 ### Basic Authentication

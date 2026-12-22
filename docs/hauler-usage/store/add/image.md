@@ -64,15 +64,15 @@ Flags:
       --use-tlog-verify                                 (Optional) Enable transparency log verification for key-based signature verification (keyless/OIDC verification always uses the tlog)
 
 Global Flags:
-      --audit-level string     Set the audit logging level (none, standard, verbose) (defaults standard)
-      --blob-concurrency int   (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
-  -d, --haulerdir string       Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors          Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
-  -l, --log-level string       Set the logging level (i.e. info, debug, warn) (defaults info)
-  -r, --retries int            Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
-  -s, --store string           Set the directory to use for the content store
-  -t, --tempdir string         (Optional) Override the default temporary directory determined by the OS
-  -w, --work-dir string        (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
+      --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
+      --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
+  -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+  -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
+  -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
+  -s, --store string                 Set the directory to use for the content store
+  -t, --tempdir string               (Optional) Override the default temporary directory determined by the OS
+  -w, --work-dir string              (Optional) Set the directory for output that commands would otherwise write to the current directory (default: current directory)
 ```
 
 ### Hauler Command Line for Images
@@ -127,7 +127,7 @@ hauler store add image registry.example.com/app:latest --ca-file /path/to/ca.pem
 CA_FILE=/path/to/ca.pem hauler store add image registry.example.com/app:latest
 ```
 
-> **Note:** Avoid setting `--ca-file` and `--insecure-skip-tls-verify` together - if both are set, `--insecure-skip-tls-verify` takes precedence and the CA file is not read. When neither is set, the system's default CA bundle is used.
+> **Note:** Avoid setting `--ca-file` and `--insecure-skip-tls-verify` together - if both are set, `--insecure-skip-tls-verify` takes precedence and the CA file is not read. When neither is set, the system's default CA bundle is used. `--ca-file` adds the CA file to the system's default CA bundle instead of replacing it, and a CA file that can't be read or holds no certificates fails the command.
 
 ### Adding an Image from the Local Docker Daemon
 
@@ -137,7 +137,11 @@ The `--local` flag adds an image directly from the local Docker daemon instead o
 hauler store add image my-local-app:latest --local
 ```
 
-> **Note:** `--local` cannot be combined with cosign verification flags (`--key`, `--certificate-identity`, etc.) or `--platform`, since the image is read directly from the daemon.
+> **Note:** `--local` cannot be combined with cosign verification flags (`--key`, `--certificate-identity`, `--certificate-identity-regexp`), since the Docker daemon holds no signatures. `--platform` is ignored with a warning, since the daemon stores only the host platform image.
+
+> **Note:** With `--local`, the image is exported from the daemon (the same as `docker save`) to a temporary file under `--tempdir` (or `HAULER_TEMP_DIR`, otherwise the OS temp directory), so that location needs free space for the full image. The file is removed once the image is stored.
+
+> **Note:** Hauler finds the Docker daemon the same way the Docker CLI does - `DOCKER_HOST`, then `DOCKER_CONTEXT`, then the current context set with `docker context use`.
 
 ### Excluding Extras
 

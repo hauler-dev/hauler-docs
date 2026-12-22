@@ -59,7 +59,7 @@ The haul is transferred into disconnected and airgapped environments by whatever
 
 #### Distribute
 
-The content is served with `hauler store serve registry` and `hauler store serve fileserver`, or copied into an existing registry or directory with `hauler store copy`.
+The content is served with `hauler store serve registry`, `hauler store serve fileserver`, and `hauler store serve git`, or copied into an existing registry or directory with `hauler store copy`.
 
 ## Next Steps
 
