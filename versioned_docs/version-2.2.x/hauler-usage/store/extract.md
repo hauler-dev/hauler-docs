@@ -6,7 +6,7 @@ sidebar_label: Extract
 
 ### Overview
 
-`hauler store extract` writes artifacts from the content store back out to disk. Files, charts, directories, and git repositories are written as they were added, and container images are written as `docker load` compatible tar files (EXPERIMENTAL).
+`hauler store extract` writes artifacts from the content store back out to disk. Files, charts, directories, and git repositories are written as they were added, and container images are written as `docker load` compatible tar files. Writing container images as tar files is EXPERIMENTAL.
 
 Use it when you need the raw artifact rather than a running service - for example, to pull an install script, binary, or chart `.tgz` out of the store and use it directly. It is the per-artifact counterpart to [`hauler store serve fileserver`](./serve/fileserver.md), which exposes the same files over HTTP instead. Pass `--output` to choose the destination directory (defaults to the current directory).
 
@@ -44,8 +44,8 @@ Examples:
   hauler store extract ghcr.io/hauler-dev/library/busybox:stable --platform linux/arm64 --output images
 
 Flags:
-  -f, --force[=true|false]   (Optional) Extract artifact(s) without confirmation
-  -h, --help[=true|false]    help for extract
+  -f, --force                (Optional) Extract artifact(s) without confirmation
+  -h, --help                 help for extract
   -o, --output string        (Optional) Set the directory to output (defaults to current directory)
   -p, --platform string      (EXPERIMENTAL) (Optional) Specify the platform written to an image tar... i.e. linux/amd64 (defaults to linux/<host arch> for multi-platform images... one platform per tar)
 
@@ -53,7 +53,7 @@ Global Flags:
       --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
       --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
   -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors[=true|false]   Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
   -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
   -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
   -s, --store string                 Set the directory to use for the content store

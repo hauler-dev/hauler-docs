@@ -24,10 +24,10 @@ Aliases:
   info, i, list, ls
 
 Flags:
-      --check[=true|false]        (Optional) Check the integrity of each artifact by hashing every blob (slow on large stores)
-      --digests[=true|false]      (Optional) Show digests of each artifact in the output table
-  -h, --help[=true|false]         help for info
-      --list-repos[=true|false]   (Optional) List all repository names
+      --check                     (Optional) Check the integrity of each artifact by hashing every blob (slow on large stores)
+      --digests                   (Optional) Show digests of each artifact in the output table
+  -h, --help                      help for info
+      --list-repos                (Optional) List all repository names
   -o, --output string             (Optional) Specify the output format (table | json) (default "table")
       --type string               (Optional) Filter on content type (image | chart | file | directory | git | sigs | atts | sbom | referrer) (default "all")
 
@@ -35,7 +35,7 @@ Global Flags:
       --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
       --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
   -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors[=true|false]   Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
   -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
   -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
   -s, --store string                 Set the directory to use for the content store

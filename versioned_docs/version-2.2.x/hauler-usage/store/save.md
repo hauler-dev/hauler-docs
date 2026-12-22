@@ -24,9 +24,9 @@ Usage:
 
 Flags:
       --chunk-size string         (Optional) Split the output archive into chunks of the specified size (i.e. 1G, 500M, 2048M)
-      --containerd[=true|false]   (Optional) Enable import compatibility with containerd... filters index.json to image content, preserving the full index as a sidecar
+      --containerd                (Optional) Enable import compatibility with containerd... filters index.json to image content, preserving the full index as a sidecar
   -f, --filename string           (Optional) Specify the name of outputted haul (default "haul.tar.zst")
-  -h, --help[=true|false]         help for save
+  -h, --help                      help for save
   -p, --platform string           (Optional) Specify the platform for runtime imports... i.e. linux/amd64 (unspecified implies all)
       --redundancy-percent int    (EXPERIMENTAL) (Optional) Percentage of recovery chunks for rebuilding lost/corrupted chunks (requires --chunk-size)
 
@@ -34,7 +34,7 @@ Global Flags:
       --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
       --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
   -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors[=true|false]   Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
   -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
   -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
   -s, --store string                 Set the directory to use for the content store

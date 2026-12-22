@@ -47,18 +47,18 @@ Examples:
   hauler store add chart hauler-helm --repo oci://ghcr.io/hauler-dev --rewrite custom-path/hauler-chart:latest
 
 Flags:
-      --add-dependencies[=true|false]           (Optional) Fetch dependent helm charts
-      --add-images[=true|false]                 (Optional) Fetch images referenced in helm charts
+      --add-dependencies                        (Optional) Fetch dependent helm charts
+      --add-images                              (Optional) Fetch images referenced in helm charts
       --ca-file string                          (Optional) Location of CA Bundle to enable certification verification
       --cert-file string                        (Optional) Location of the TLS Certificate to use for client authentication
   -j, --concurrency int                         (Optional) Maximum number of charts and their discovered images to fetch and store concurrently (1 = serial; also via HAULER_CONCURRENCY, explicit flag wins) (default 5)
-      --exclude-extras[=true|false]             (Optional) Exclude cosign signatures, attestations, SBOMs, and OCI referrers when pulling images discovered via --add-images
-  -h, --help[=true|false]                       help for chart
-      --insecure-skip-tls-verify[=true|false]   (Optional) Skip TLS certificate verification
+      --exclude-extras                          (Optional) Exclude cosign signatures, attestations, SBOMs, and OCI referrers when pulling images discovered via --add-images
+  -h, --help                                    help for chart
+      --insecure-skip-tls-verify                (Optional) Skip TLS certificate verification
       --key-file string                         (Optional) Location of the TLS Key to use for client authentication
       --keyring string                          (Optional) Location of public keyring used by --verify (default: $HOME/.gnupg/pubring.gpg)
       --kube-version string                     (Optional) Override the kubernetes version for helm template rendering (default "v1.34.1")
-      --no-progress[=true|false]                (Optional) Disable the live progress display
+      --no-progress                             (Optional) Disable the live progress display
       --password string                         (Optional) Password to use for authentication
   -p, --platform string                         (Optional) Specify the platform of the image, e.g. linux/amd64. Not allowed with a digest-pinned multi-platform image
   -g, --registry string                         (Optional) Specify the registry of the image for images that do not already define one
@@ -66,14 +66,14 @@ Flags:
       --rewrite string                          (Optional) Rewrite artifact path to specified string
       --username string                         (Optional) Username to use for authentication
       --values stringArray                      (Optional) Specify helm chart values when fetching images
-      --verify[=true|false]                     (Optional) Verify the chart before fetching it
+      --verify                                  (Optional) Verify the chart before fetching it
       --version string                          (Optional) Specify the version of the chart (v1.0.0 | 2.0.0 | ^2.0.0)
 
 Global Flags:
       --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
       --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
   -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors[=true|false]   Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
   -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
   -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
   -s, --store string                 Set the directory to use for the content store

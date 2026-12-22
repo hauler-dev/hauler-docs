@@ -34,15 +34,15 @@ Examples:
 
 Flags:
       --ca-file string                          (Optional) Location of CA Bundle to enable certification verification for remote files
-  -h, --help[=true|false]                       help for file
-      --insecure-skip-tls-verify[=true|false]   (Optional) Skip TLS certificate verification for remote files
+  -h, --help                                    help for file
+      --insecure-skip-tls-verify                (Optional) Skip TLS certificate verification for remote files
   -n, --name string                             (Optional) Rewrite the name of the file
 
 Global Flags:
       --audit-level string           Set the audit logging level (none, standard, verbose) (defaults standard)
       --blob-concurrency int         (Optional) Override the maximum number of concurrent blob writes (0 auto-derives from --concurrency where set, otherwise defaults to 16)
   -d, --haulerdir string             Set the location of the hauler directory (default $HOME/.hauler)
-      --ignore-errors[=true|false]   Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
+      --ignore-errors                Warn and continue instead of failing on errors, including storing images that failed verification (defaults false)
   -l, --log-level string             Set the logging level (i.e. info, debug, warn) (defaults info)
   -r, --retries int                  Set the number of retries for operations (0 uses HAULER_RETRIES, otherwise defaults to 3)
   -s, --store string                 Set the directory to use for the content store
